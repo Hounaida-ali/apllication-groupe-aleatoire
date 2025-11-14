@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Générateur d'Équipes</title>
+
+<style>
+    body {
+        font-family: "Poppins", Arial, sans-serif;
+        background: linear-gradient(135deg, #9199b4);
+        padding: 40px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        width: 480px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        color: #444;
+        margin-top: 12px;
+        display: block;
+    }
+
+    textarea, input[type="number"] {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        background: #f8f8f8;
+        font-size: 15px;
+        transition: 0.2s;
+    }
+
+    textarea:focus, input[type="number"]:focus {
+        border-color: #6a8dff;
+        background: white;
+        outline: none;
+        box-shadow: 0px 0px 6px rgba(106,141,255,0.4);
+    }
+
+    button {
+        margin: auto;
+        display: block;
+        margin-top: 20px;
+        padding: 10px 24px;       /* bouton plus petit */
+        background: #6a8dff;
+        color: white;
+        border: none;
+        border-radius: 40px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+        background: #567aff;
+        transform: scale(1.05);
+    }
+
+    #result {
+        margin-top: 25px;
+    }
+
+    .team {
+        background: #f7f9ff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        border: 1px solid #dce3ff;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .team strong {
+        color: #4a68e2;
+        font-size: 17px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Générateur d'Équipes</h1>
+
+<label for="participants">Liste des participants (un nom par ligne) :</label>
+<textarea id="participants" placeholder="Exemple :
+Amné
+Hissein
+Hounaida
+Abdelhafise"></textarea>
+
+<label for="teamSize">Nombre de personnes per équipe :</label>
+<input type="number" id="teamSize" value="3" min="1">
+
+<button onclick="generateTeams()">Générer les équipes</button>
+
+<h2>Résultat :</h2>
+<div id="result"></div>
+
+</div>
+
+<script>
+function generateTeams() {
+    const participantsText = document.getElementById('participants').value;
+    const teamSize = parseInt(document.getElementById('teamSize').value);
+    const resultDiv = document.getElementById('result');
+  
+    resultDiv.innerHTML = "";
+  
+    let names = participantsText.split('\n')
+        .map(n => n.trim())
+        .filter(n => n !== '');
+  
+    names.sort(() => Math.random() - 0.5);
+  
+    let teamNumber = 1;
+    for (let i = 0; i < names.length; i += teamSize) {
+        const team = names.slice(i, i + teamSize);
+        const teamDiv = document.createElement('div');
+        teamDiv.classList.add('team');
+        teamDiv.innerHTML = `<strong>Équipe ${teamNumber++}</strong><br>` + team.join('<br>');
+        resultDiv.appendChild(teamDiv);
+    }
+}
+</script>
+
+</body>
+</html>
